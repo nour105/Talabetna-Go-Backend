@@ -44,24 +44,31 @@ Route::prefix('v1')->group(function () {
         'businesses',
     ]);
 
-    Route::get('/businesses/{business}', [
+    Route::post('/businesses/details', [
+    CatalogController::class,
+    'businessDetailsFromBody',
+]);
+
+
+    /*
+    | Mobile body-based compatibility routes
+    |----------------------------------------
+    | These POST routes accept IDs in a JSON body for the Flutter client.
+    | The existing REST-style GET routes above remain supported.
+    */
+    Route::post('/catalog/categories', [
         CatalogController::class,
-        'business',
+        'categoriesFromBody',
     ]);
 
-    Route::get('/businesses/{business}/categories', [
+    Route::post('/catalog/products', [
         CatalogController::class,
-        'categories',
+        'productsFromBody',
     ]);
 
-    Route::get('/businesses/{business}/products', [
+    Route::post('/catalog/product-details', [
         CatalogController::class,
-        'products',
-    ]);
-
-    Route::get('/products/{product}', [
-        CatalogController::class,
-        'product',
+        'productFromBody',
     ]);
     Route::get('/banners/top', [
     \App\Http\Controllers\Api\V1\CatalogController::class,
@@ -88,5 +95,17 @@ Route::get('/merchants/featured', [
             AuthController::class,
             'logout',
         ]);
+            Route::get('/merchants/{business}/categories', [
+        CatalogController::class,
+        'categories',
+    ]);
+
+    Route::get(
+        '/merchants/{business}/categories/{category}/products',
+        [
+            CatalogController::class,
+            'categoryProducts',
+        ]
+    );
     });
 });
